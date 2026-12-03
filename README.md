@@ -60,3 +60,14 @@ docker rmi my-website
 - **Port Mapping:** `-p 8080:80` maps port `8080` on my host machine to Apache's default port `80` inside the container.
 - **Detached Mode:** `-d` runs the container in the background so the terminal stays free.
 - **Container Lifecycle Commands:** I practiced managing the full container lifecycle using `docker build`, `docker run`, `docker ps` (to check active containers), `docker ps -a` (to inspect both running and stopped/exited containers), `docker stop`, `docker rm`, and `docker rmi`.
+
+## Day 3: Docker Volumes
+
+Instead of rebuilding the image after every change, I mounted my project folder into the official Apache image:
+
+```bash
+docker run -d --name lrn-volumes-ctrn -p 8080:80 -v $(pwd):/usr/local/apache2/htdocs/ httpd
+```
+
+- `-v` links my folder to Apache's web root, so edits show up on refresh.
+- No rebuild or restart is needed.
